@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Calculator Full Stack</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <h1>Calculator</h1>
+        <p>Guest mode or email OTP accounts with history.</p>
+      </header>
+
+      <section id="auth-screen" class="card">
+        <h2>Get started</h2>
+        <p class="muted">
+          First time users can continue as guest or sign up with email.
+        </p>
+        <div class="guest-block">
+          <button id="guest-button" class="primary">Continue as guest</button>
+        </div>
+        <div class="divider">or</div>
+
+        <div class="auth-grid">
+          <div class="auth-block">
+            <h3>Sign up</h3>
+            <label>
+              Email
+              <input id="signup-email" type="email" placeholder="you@example.com" />
+            </label>
+            <button id="signup-send" class="secondary">Send OTP</button>
+            <div id="signup-otp-block" class="otp-block hidden">
+              <label>
+                OTP
+                <input id="signup-otp" type="text" placeholder="6 digits" />
+              </label>
+              <button id="signup-verify" class="primary">
+                Verify and create account
+              </button>
+            </div>
+            <p id="signup-helper" class="helper"></p>
+          </div>
+
+          <div class="auth-block">
+            <h3>Log in</h3>
+            <label>
+              Email
+              <input id="login-email" type="email" placeholder="you@example.com" />
+            </label>
+            <button id="login-send" class="secondary">Send OTP</button>
+            <div id="login-otp-block" class="otp-block hidden">
+              <label>
+                OTP
+                <input id="login-otp" type="text" placeholder="6 digits" />
+              </label>
+              <button id="login-verify" class="primary">Verify and log in</button>
+            </div>
+            <p id="login-helper" class="helper"></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="app-screen" class="hidden">
+        <div class="session-bar">
+          <div>
+            <strong id="session-label"></strong>
+            <span id="session-subtext" class="muted"></span>
+          </div>
+          <button id="logout-button" class="secondary">Log out</button>
+        </div>
+
+        <div class="app-grid">
+          <div class="card calculator">
+            <div class="display-row">
+              <input id="display" type="text" readonly />
+              <button id="clear-display" class="secondary">Clear</button>
+            </div>
+            <div class="button-grid">
+              <button data-value="7">7</button>
+              <button data-value="8">8</button>
+              <button data-value="9">9</button>
+              <button data-value="/">/</button>
+
+              <button data-value="4">4</button>
+              <button data-value="5">5</button>
+              <button data-value="6">6</button>
+              <button data-value="*">*</button>
+
+              <button data-value="1">1</button>
+              <button data-value="2">2</button>
+              <button data-value="3">3</button>
+              <button data-value="-">-</button>
+
+              <button data-value="0">0</button>
+              <button data-value=".">.</button>
+              <button data-value="(">(</button>
+              <button data-value=")">)</button>
+
+              <button data-action="back" class="secondary">Back</button>
+              <button data-value="+">+</button>
+              <button data-action="equals" class="primary equals">=</button>
+            </div>
+            <p id="calc-message" class="helper"></p>
+          </div>
+
+          <div class="card history">
+            <h3>Last 5 calculations</h3>
+            <ul id="history-list" class="history-list"></ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
